@@ -405,9 +405,9 @@
                     <!-- 1. รูปภาพโปรไฟล์ -->
                     <div class="profile-img-wrapper" onclick="triggerImageUpload()" title="คลิกเพื่อเปลี่ยนรูปโปรไฟล์">
                         <img id="profileImage" 
-                             src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" 
-                             alt="รูปโปรไฟล์"
-                             onerror="this.src='https://placehold.co/400x400/334155/ffffff?text=Profile'">
+                             src="pic.jpg" 
+                             alt="รูปโปรไฟล์ นาย เคล็ดชัย โพธิยา"
+                             onerror="this.onerror=null; this.src='https://placehold.co/400x400/334155/ffffff?text=pic.jpg';">
                         <div class="profile-overlay">
                             <i class="bi bi-camera-fill fs-3 mb-1"></i>
                             <span>คลิกเปลี่ยนรูป</span>
@@ -776,14 +776,13 @@
                     });
                     updateProgressBars();
                 } catch (e) {
-                    console.error('Error loading saved text data:', e);
-                }
-            }
-
-            // โหลดรูปภาพ
+            // โหลดรูปภาพ (หากไม่มีรูปที่อัปโหลดเก็บไว้ใน LocalStorage จะใช้ค่าเริ่มต้นเป็น pic.jpg)
             const savedImg = localStorage.getItem(IMAGE_STORAGE_KEY);
+            const profileImgEl = document.getElementById('profileImage');
             if (savedImg) {
-                document.getElementById('profileImage').src = savedImg;
+                profileImgEl.src = savedImg;
+            } else {
+                profileImgEl.src = 'pic.jpg';
             }
         }
 
@@ -791,7 +790,8 @@
         function resetData() {
             localStorage.removeItem(STORAGE_KEY);
             localStorage.removeItem(IMAGE_STORAGE_KEY);
-            showNotification('กำลังรีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้น...');
+            document.getElementById('profileImage').src = 'pic.jpg';
+            showNotification('กำลังรีเซ็ตข้อมูลและรูปภาพกลับเป็นค่าเริ่มต้น (pic.jpg)...');
             setTimeout(() => {
                 location.reload();
             }, 800);
